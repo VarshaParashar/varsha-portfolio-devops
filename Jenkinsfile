@@ -1,5 +1,9 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'maven:3.9-eclipse-temurin-17'
+        }
+    }
     stages {
         stage('Checkout') {
             steps {
@@ -14,11 +18,6 @@ pipeline {
         stage('Maven Package') {
             steps {
                 sh 'mvn -B package -DskipTests'
-            }
-        }
-        stage('Docker Image') {
-            steps {
-                sh 'docker build -t varsha-portfolio:latest .'
             }
         }
     }
